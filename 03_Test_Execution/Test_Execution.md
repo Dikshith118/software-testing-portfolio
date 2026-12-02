@@ -109,33 +109,38 @@ No real financial transactions will be performed.
 
 **Total Test Cases:** 6
 
+**Planned Execution Date:** 25/11/2026
+
 **Precondition:** User is logged out and the registration page is accessible.
 
 | Test ID | Test Scenario | Expected Result | Actual Result | Status | Defect ID |
 |---------|---------------|-----------------|---------------|--------|-----------|
-| REG_01 | Valid registration | Account created successfully | Pending | Not Executed | — |
-| REG_02 | Invalid email | Registration rejected with validation message | Pending | Not Executed | — |
-| REG_03 | Empty fields | Registration prevented | Pending | Not Executed | — |
-| REG_04 | Duplicate email | Duplicate registration rejected | Pending | Not Executed | — |
-| REG_05 | Password below minimum length | Registration rejected | Pending | Not Executed | — |
-| REG_06 | Minimum password length | Registration succeeds | Pending | Not Executed | — |
+| REG_01 | Valid registration | Account created successfully | Account created successfully and user logged in using registered credentials. | Pass | — |
+| REG_02 | Invalid email | Registration rejected with validation message | Browser displayed a missing '@' validation message and prevented submission. | Pass | — |
+| REG_03 | Empty fields | Registration prevented | Browser displayed "Please fill out this field" and prevented submission. | Pass | — |
+| REG_04 | Duplicate email | Duplicate registration rejected | Application displayed "A user with that email already exists". | Pass | — |
+| REG_05 | Password below minimum length | Registration rejected | Five-character password rejected with a minimum six-character validation message. | Pass | — |
+| REG_06 | Minimum password length | Registration succeeds | Account created with a six-character password. User successfully logged in and was redirected to the homepage. | Pass | — |
 
 ### Screenshot Evidence
 
 Location: `07_Screenshots/Registration/`
 
-| Test ID | Planned Screenshot | Evidence Status |
-|---------|--------------------|-----------------|
-| REG_01 | REG_01.png | Pending |
-| REG_02 | REG_02.png | Pending |
-| REG_03 | REG_03.png | Pending |
-| REG_04 | REG_04.png | Pending |
-| REG_05 | REG_05.png | Pending |
-| REG_06 | REG_06.png | Pending |
+| Test ID | Screenshot Filename | Evidence Status |
+|---------|---------------------|-----------------|
+| REG_01 | REG_01_Registration.png | Captured |
+| REG_02 | REG_02_Invalid_Email.png | Captured |
+| REG_03 | REG_03_Empty_Fields.png | Captured |
+| REG_04 | REG_04_Duplicate_Email.png | Captured |
+| REG_05 | REG_05_Below_Minimum_Password.png | Captured |
+| REG_06 | REG_06_Minimum_Password.png | Captured |
 
 ### Module Observations
 
-To be updated after execution.
+- Valid registration and input validation worked as expected.
+- Duplicate email registration was successfully prevented.
+- The frontend enforces a minimum password length of six characters.
+- All six test cases passed with no functional defects identified.
 
 ---
 
