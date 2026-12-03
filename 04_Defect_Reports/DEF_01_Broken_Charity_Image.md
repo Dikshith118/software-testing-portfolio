@@ -12,7 +12,7 @@
 | Severity | Minor |
 | Priority | Low |
 | Status | New |
-| Reproducibility | Pending retest |
+| Reproducibility | Pending verification |
 
 ## 2. Environment
 
@@ -36,30 +36,29 @@
 
 ## 5. Expected Result
 
-The charity image should load and display correctly along
-with the charity name, description and fundraising details.
+The charity image should load and display correctly
+along with its name, description and fundraising details.
 
 ## 6. Actual Result
 
 The Water Wells for All charity card displays a broken
-image icon instead of the intended charity image.
-Other charity details are displayed correctly.
+image icon instead of the intended image. Other charity
+details are displayed correctly.
 
 ## 7. Impact
 
 The missing image affects the visual appearance and user
-experience of the charity listing. The charity information
+experience of the charity listing. Charity information
 and action buttons remain visible.
 
 ## 8. Screenshot Evidence
 
-![Broken Charity Image](../07_Screenshots/Defects/DEF_01_Broken_Charity_Image.png)
+![Broken Charity Image](../07_Screenshots/Charity_Browsing/CHR_01_Charity_Listing.png)
 
 ## 9. Suggested Resolution
 
-Verify the charity image URL and ensure that the image
-resource is accessible. Implement a fallback image when
-the original image fails to load.
+Verify the charity image URL and resource availability.
+Provide a fallback image if the original image fails to load.
 
 ## 10. Retest Status
 
@@ -67,6 +66,6 @@ Pending.
 
 ## 11. Remarks
 
-The defect was observed during manual functional testing
-of the Charity Browsing module. The root cause has not
-been confirmed, and no application code was modified.
+The defect was identified during manual testing of the
+Charity Browsing module. The root cause has not been
+confirmed, and no application code was modified.
