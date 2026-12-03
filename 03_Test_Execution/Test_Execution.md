@@ -312,26 +312,29 @@ Location: `07_Screenshots/Recurring_Donation/`
 
 | Test ID | Test Scenario | Expected Result | Actual Result | Status | Defect ID |
 |---------|---------------|-----------------|---------------|--------|-----------|
-| DSH_01 | Verify donation history | Newly created donation record displayed | Pending | Not Executed | — |
-| DSH_02 | Verify donation details | Details match submitted charity, amount and donation type | Pending | Not Executed | — |
-| DSH_03 | Access donation receipt | Correct receipt accessible for an eligible donation | Pending | Not Executed | — |
+| DSH_01 | Verify donation history | Newly created donation record displayed | Previously recorded one-time and recurring donations were displayed successfully in the dashboard. | Pass | — |
+| DSH_02 | Verify donation details | Details match submitted charity, amount and donation type | Displayed charity names, donation amounts and donation types matched the submitted information. | Pass | — |
+| DSH_03 | Access donation receipt | Correct receipt accessible for an eligible donation | Application displayed an "Authentication required" error despite the donor being logged in. | Fail | DEF_02 |
 
 ### Screenshot Evidence
 
 Location: `07_Screenshots/Donor_Dashboard/`
 
-| Test ID | Planned Screenshot | Evidence Status |
-|---------|--------------------|-----------------|
-| DSH_01 | DSH_01.png | Pending |
-| DSH_02 | DSH_02.png | Pending |
-| DSH_03 | DSH_03.png | Pending |
+| Test ID | Screenshot | Evidence Status |
+|---------|------------|-----------------|
+| DSH_01 | DSH_01_Donation_History.png | Captured |
+| DSH_02 | DSH_02_Donation_Details.png | Captured |
+| DSH_03 | DSH_03_Receipt_Authentication_Error.png | Captured |
 
 ### Module Observations
 
-To be updated after execution.
+- Donation history was displayed successfully.
+- Donation details matched the submitted information.
+- Receipt accessibility failed due to an authentication error.
+- The receipt accessibility issue was documented as DEF_02.
+- Two test cases passed and one failed.
 
 ---
-
 ## 12. Transparency Dashboard — Test Execution
 
 **Module:** Transparency Dashboard
