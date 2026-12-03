@@ -154,27 +154,33 @@ Location: `07_Screenshots/Registration/`
 
 | Test ID | Test Scenario | Expected Result | Actual Result | Status | Defect ID |
 |---------|---------------|-----------------|---------------|--------|-----------|
-| LOG_01 | Valid login | User authenticated successfully | Pending | Not Executed | — |
-| LOG_02 | Incorrect password | Login rejected with error | Pending | Not Executed | — |
-| LOG_03 | Unregistered email | Login rejected | Pending | Not Executed | — |
-| LOG_04 | Empty credentials | Login prevented | Pending | Not Executed | — |
-| LOG_05 | Logout and protected dashboard access | Protected donor information inaccessible | Pending | Not Executed | — |
+| LOG_01 | Valid login | User authenticated successfully | User successfully logged in and accessed the personalized donor dashboard. | Pass | — |
+| LOG_02 | Incorrect password | Login rejected with error | Application rejected the incorrect password and displayed "Invalid credentials". | Pass | — |
+| LOG_03 | Unregistered email | Login rejected | Login with an unregistered email was rejected with an "Invalid credentials" message. | Pass | — |
+| LOG_04 | Empty credentials | Login prevented | Browser displayed "Please fill out this field" and prevented submission. | Pass | — |
+| LOG_05 | Logout and protected dashboard access | Protected donor information inaccessible | User successfully logged out. Attempting to access the dashboard redirected the user to the Sign In page. | Pass | — |
 
 ### Screenshot Evidence
 
 Location: `07_Screenshots/Login/`
 
-| Test ID | Planned Screenshot | Evidence Status |
-|---------|--------------------|-----------------|
-| LOG_01 | LOG_01.png | Pending |
-| LOG_02 | LOG_02.png | Pending |
-| LOG_03 | LOG_03.png | Pending |
-| LOG_04 | LOG_04.png | Pending |
-| LOG_05 | LOG_05.png | Pending |
+| Test ID | Screenshot Filename | Evidence Status |
+|---------|---------------------|-----------------|
+| LOG_01 | LOG_01_Valid_Login.png | Captured |
+| LOG_02 | LOG_02_Incorrect_Password.png | Captured |
+| LOG_03 | LOG_03_Unregistered_Email.png | Captured |
+| LOG_04 | LOG_04_Empty_Credentials.png | Captured |
+| LOG_05 | LOG_05_Logout_Dashboard_Access.png | Captured |
 
 ### Module Observations
 
-To be updated after execution.
+- Valid credentials allowed successful authentication.
+- Incorrect passwords and unregistered emails were rejected with appropriate error messages.
+- Empty credentials were prevented through required-field validation.
+- Logout successfully restricted access to the protected donor dashboard.
+- All five test cases passed with no functional defects identified within the tested scenarios.
+
+---
 
 ---
 
