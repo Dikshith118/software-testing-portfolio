@@ -221,6 +221,7 @@ Location: `07_Screenshots/Charity_Browsing/`
 - Three test cases passed and one failed.
 
 ---
+
 ## 9. One-Time Donation — Test Execution
 
 **Module:** One-Time Donation
@@ -231,29 +232,35 @@ Location: `07_Screenshots/Charity_Browsing/`
 
 | Test ID | Test Scenario | Expected Result | Actual Result | Status | Defect ID |
 |---------|---------------|-----------------|---------------|--------|-----------|
-| DON_01 | Valid one-time donation | Simulated donation accepted | Pending | Not Executed | — |
-| DON_02 | Negative donation amount | Donation rejected | Pending | Not Executed | — |
-| DON_03 | Zero donation amount | Donation rejected | Pending | Not Executed | — |
-| DON_04 | Empty donation amount | Donation prevented | Pending | Not Executed | — |
-| DON_05 | Minimum valid donation amount | Donation accepted | Pending | Not Executed | — |
-| DON_06 | Unauthenticated donation | Authentication required for protected donation | Pending | Not Executed | — |
+| DON_01 | Valid one-time donation | Simulated donation accepted | $50 donation successfully recorded in simulation mode | Pass | — |
+| DON_02 | Negative donation amount | Donation rejected | Negative amount could not be entered in the custom amount field | Pass | — |
+| DON_03 | Zero donation amount | Donation rejected | Validation message displayed: "Value must be greater than or equal to 5" | Pass | — |
+| DON_04 | Empty donation amount | Donation prevented | Empty input reverted to zero and submission was prevented by minimum amount validation | Pass | — |
+| DON_05 | Minimum valid donation amount | Donation accepted | $5 donation successfully recorded and verified in the donor dashboard | Pass | — |
+| DON_06 | Unauthenticated donation | Authentication required for protected donation | Unauthenticated user redirected to the Sign in page when attempting to donate | Pass | — |
 
 ### Screenshot Evidence
 
 Location: `07_Screenshots/One_Time_Donation/`
 
-| Test ID | Planned Screenshot | Evidence Status |
-|---------|--------------------|-----------------|
-| DON_01 | DON_01.png | Pending |
-| DON_02 | DON_02.png | Pending |
-| DON_03 | DON_03.png | Pending |
-| DON_04 | DON_04.png | Pending |
-| DON_05 | DON_05.png | Pending |
-| DON_06 | DON_06.png | Pending |
+| Test ID | Screenshot | Evidence Status |
+|---------|------------|-----------------|
+| DON_01 | DON_01_Valid_One_Time_Donation.png | Captured |
+| DON_02 | DON_02_Negative_Amount.png | Captured |
+| DON_03 | DON_03_Zero_Amount.png | Captured |
+| DON_04 | DON_04_Empty_Amount.png | Captured |
+| DON_05 | DON_05_Minimum_Amount.png | Captured |
+| DON_06 | DON_06_Unauthenticated_Donation.png, DON_06_Login_Redirection.png | Captured |
 
 ### Module Observations
 
-To be updated after execution.
+- Valid one-time donations were successfully recorded in simulation mode.
+- Negative, zero and empty donation amounts were prevented.
+- The minimum valid donation amount of $5 was accepted and verified in the donor dashboard.
+- The donation form reset to its default amount of $50 after successful submission, while the recorded donation amount remained correct.
+- Unauthenticated users were redirected to the Sign in page.
+- No functional defects were identified during manual testing of this module.
+- Live Stripe payments were not tested.
 
 ---
 
