@@ -10,7 +10,7 @@
 | College | M. S. Ramaiah Institute of Technology |
 | Department | Information Science and Engineering |
 | Planned Date | 25/11/2026 |
-| Actual Execution Date | To be recorded |
+| Actual Execution Date | 02/12/2026 – 03/12/2026 |
 | Version | 1.0 |
 | Testing Type | Manual Functional Testing |
 | Total Manual Test Cases | 30 |
@@ -21,15 +21,15 @@
 
 This document records the execution of manual test cases designed for the GivingTree application.
 
-The objective of test execution is to verify the functional behavior of the application by comparing actual results with expected results.
+The objective of test execution was to verify the functional behavior of the application by comparing actual results with expected results.
 
-Each test case will be assigned an execution status based on the observed application behavior. Any identified defects will be documented separately with appropriate screenshot evidence.
+Each test case was assigned an execution status based on the observed application behavior. Identified defects were documented separately with appropriate screenshot evidence.
 
-The test cases are derived from:
+The test cases were derived from:
 
 `02_Test_Case_Design/Test_Cases.md`
 
-A total of 30 manual test cases will be executed across seven application modules.
+A total of 30 manual test cases were evaluated across seven application modules. Of these, 26 passed, 3 failed and 1 was blocked due to an identified defect.
 
 The additional 10 Postman API automation test cases will be executed and documented separately in:
 
@@ -55,18 +55,18 @@ The additional 10 Postman API automation test cases will be executed and documen
 
 ## 3. Pre-Execution Checklist
 
-- [ ] MongoDB service is running.
-- [ ] Backend server is running.
-- [ ] Frontend server is running.
-- [ ] GivingTree homepage is accessible.
-- [ ] Sample charities are available.
-- [ ] Payment simulation mode is verified.
-- [ ] Manual test cases are reviewed.
-- [ ] Password validation boundaries are confirmed.
-- [ ] Donation amount boundaries are confirmed.
-- [ ] Recurring donation options are verified.
-- [ ] Test data is prepared.
-- [ ] Screenshot folders are created.
+- [x] MongoDB service is running.
+- [x] Backend server is running.
+- [x] Frontend server is running.
+- [x] GivingTree homepage is accessible.
+- [x] Sample charities are available.
+- [x] Payment simulation mode is verified.
+- [x] Manual test cases are reviewed.
+- [x] Password validation boundaries are confirmed.
+- [x] Donation amount boundaries are confirmed.
+- [x] Recurring donation options are verified.
+- [x] Test data is prepared.
+- [x] Screenshot folders are created.
 
 ## 4. Test Execution Status
 
@@ -74,7 +74,7 @@ The additional 10 Postman API automation test cases will be executed and documen
 |--------|-------------|
 | Pass | Actual result matches the expected result |
 | Fail | Actual result differs from the expected result |
-| Blocked | Test cannot be completed due to an environmental issue, missing dependency or unconfirmed requirement |
+| Blocked | Test cannot be completed due to an existing defect, environmental issue or missing dependency |
 | Not Executed | Test case has not yet been executed |
 
 ## 5. Test Data
@@ -89,17 +89,20 @@ The additional 10 Postman API automation test cases will be executed and documen
 | Unregistered Email | unknown.donor@example.com |
 | Valid Donation Amount | 50 USD |
 | Valid Recurring Amount | 25 USD |
-| Negative Donation Amount | -10 |
-| Zero Donation Amount | 0 |
-| Minimum Password Length (L) | To be verified |
-| Minimum Donation Amount (M) | To be verified |
-| Recurring Interval | To be verified |
+| Negative Donation Amount | -10 USD |
+| Zero Donation Amount | 0 USD |
+| Minimum Password Length (L) | 6 characters |
+| Below Minimum Password Length (L-1) | 5 characters |
+| Minimum Donation Amount (M) | 5 USD |
+| Recurring Interval Tested | Monthly |
 
-Fresh email addresses will be used wherever necessary to avoid conflicts with existing accounts.
+Fresh email addresses were used wherever necessary to avoid conflicts with existing accounts.
 
-The actual test data used during execution will be recorded if it differs from the planned data.
+The minimum password length of six characters and minimum donation amount of 5 USD were verified during manual UI testing.
 
-No real financial transactions will be performed.
+Monthly recurring donation requests were successfully recorded in simulation mode.
+
+No real financial transactions were performed during testing.
 
 ---
 
@@ -335,6 +338,9 @@ Location: `07_Screenshots/Donor_Dashboard/`
 - Two test cases passed and one failed.
 
 ---
+
+---
+
 ## 12. Transparency Dashboard — Test Execution
 
 **Module:** Transparency Dashboard
@@ -345,21 +351,25 @@ Location: `07_Screenshots/Donor_Dashboard/`
 
 | Test ID | Test Scenario | Expected Result | Actual Result | Status | Defect ID |
 |---------|---------------|-----------------|---------------|--------|-----------|
-| TRN_01 | View transparency dashboard | Fund allocation information displayed | Pending | Not Executed | — |
-| TRN_02 | Verify transparency data consistency | Displayed information matches corresponding source data | Pending | Not Executed | — |
+| TRN_01 | View transparency dashboard | Fund allocation information displayed | Clicking Impact did not open the transparency page. The application remained on the Dashboard. | Fail | DEF_03 |
+| TRN_02 | Verify transparency data consistency | Displayed information matches corresponding source data | Data consistency could not be verified because the transparency page was inaccessible. | Blocked | DEF_03 |
 
 ### Screenshot Evidence
 
 Location: `07_Screenshots/Transparency/`
 
-| Test ID | Planned Screenshot | Evidence Status |
-|---------|--------------------|-----------------|
-| TRN_01 | TRN_01.png | Pending |
-| TRN_02 | TRN_02.png | Pending |
+| Test ID | Screenshot | Evidence Status |
+|---------|------------|-----------------|
+| TRN_01 | TRN_01_Impact_Navigation_Failure.png | Captured |
+| TRN_02 | TRN_02_Impact_Navigation_Failure.png | Captured |
 
 ### Module Observations
 
-To be updated after execution.
+- Clicking Impact did not display the transparency dashboard.
+- Fund allocation information was inaccessible.
+- Data consistency verification was blocked due to the navigation failure.
+- Both test cases are associated with DEF_03.
+- One test case failed and one was blocked.
 
 ---
 
@@ -367,122 +377,220 @@ To be updated after execution.
 
 | Module | Total | Passed | Failed | Blocked | Not Executed |
 |--------|-------|--------|--------|---------|--------------|
-| User Registration | 6 | 0 | 0 | 0 | 6 |
-| Login and Logout | 5 | 0 | 0 | 0 | 5 |
-| Charity Browsing | 4 | 0 | 0 | 0 | 4 |
-| One-Time Donation | 6 | 0 | 0 | 0 | 6 |
-| Recurring Donation | 4 | 0 | 0 | 0 | 4 |
-| Donor Dashboard and Receipts | 3 | 0 | 0 | 0 | 3 |
-| Transparency Dashboard | 2 | 0 | 0 | 0 | 2 |
-| **Total** | **30** | **0** | **0** | **0** | **30** |
+| User Registration | 6 | 6 | 0 | 0 | 0 |
+| Login and Logout | 5 | 5 | 0 | 0 | 0 |
+| Charity Browsing | 4 | 3 | 1 | 0 | 0 |
+| One-Time Donation | 6 | 6 | 0 | 0 | 0 |
+| Recurring Donation | 4 | 4 | 0 | 0 | 0 |
+| Donor Dashboard and Receipts | 3 | 2 | 1 | 0 | 0 |
+| Transparency Dashboard | 2 | 0 | 1 | 1 | 0 |
+| **Total** | **30** | **26** | **3** | **1** | **0** |
 
-The above table represents the initial execution status. It will be updated after completing the manual test cases.
+All 30 planned manual test cases were accounted for across seven
+functional modules. Of these, 26 passed, 3 failed and 1 was blocked
+due to an existing defect.
 
 ## 14. Technique-Wise Test Execution Summary
 
 | Testing Technique | Total | Passed | Failed | Blocked | Not Executed |
 |-------------------|-------|--------|--------|---------|--------------|
-| Equivalence Partitioning (EP) | 16 | 0 | 0 | 0 | 16 |
-| Boundary Value Analysis (BVA) | 5 | 0 | 0 | 0 | 5 |
-| Decision Table Testing (DTT) | 5 | 0 | 0 | 0 | 5 |
-| State Transition Testing (STT) | 4 | 0 | 0 | 0 | 4 |
-| **Total** | **30** | **0** | **0** | **0** | **30** |
+| Equivalence Partitioning (EP) | 16 | 12 | 3 | 1 | 0 |
+| Boundary Value Analysis (BVA) | 5 | 5 | 0 | 0 | 0 |
+| Decision Table Testing (DTT) | 5 | 5 | 0 | 0 | 0 |
+| State Transition Testing (STT) | 4 | 4 | 0 | 0 | 0 |
+| **Total** | **30** | **26** | **3** | **1** | **0** |
+
+All four test design techniques were applied during manual testing.
+
+The three failed test cases and one blocked test case belong to
+Equivalence Partitioning. All test cases associated with Boundary
+Value Analysis, Decision Table Testing and State Transition
+Testing passed successfully.
 
 ## 15. Test Execution Metrics
 
-| Metric | Current Value |
-|--------|---------------|
+| Metric | Final Value |
+|--------|-------------|
 | Total Planned Manual Test Cases | 30 |
-| Total Executed Test Cases | 0 |
-| Passed Test Cases | 0 |
-| Failed Test Cases | 0 |
-| Blocked Test Cases | 0 |
-| Not Executed Test Cases | 30 |
-| Execution Percentage | 0% |
-| Pass Percentage | Not Applicable |
-| Fail Percentage | Not Applicable |
-| Confirmed Defects Recorded | 0 |
+| Total Executed Test Cases | 29 |
+| Passed Test Cases | 26 |
+| Failed Test Cases | 3 |
+| Blocked Test Cases | 1 |
+| Not Executed Test Cases | 0 |
+| Execution Percentage | 96.67% |
+| Pass Percentage | 89.66% |
+| Fail Percentage | 10.34% |
+| Blocked Percentage | 3.33% |
+| Confirmed Defects Recorded | 3 |
 
 ### 15.1 Execution Percentage
 
 Execution Percentage = (Executed Test Cases / Total Planned Test Cases) × 100
 
+= (29 / 30) × 100
+
+= **96.67%**
+
 ### 15.2 Pass Percentage
 
 Pass Percentage = (Passed Test Cases / Executed Test Cases) × 100
+
+= (26 / 29) × 100
+
+= **89.66%**
 
 ### 15.3 Fail Percentage
 
 Fail Percentage = (Failed Test Cases / Executed Test Cases) × 100
 
+= (3 / 29) × 100
+
+= **10.34%**
+
+### 15.4 Blocked Percentage
+
+Blocked Percentage = (Blocked Test Cases / Total Planned Test Cases) × 100
+
+= (1 / 30) × 100
+
+= **3.33%**
+
 Executed Test Cases = Passed Test Cases + Failed Test Cases
 
-Pass and fail percentages will be calculated only after at least one test case has been executed.
+= 26 + 3
+
+= 29
+
+Blocked test cases are excluded from the executed test case count
+when calculating pass and fail percentages.
 
 ## 16. Defect Summary
 
-Any defects identified during test execution will be recorded in the following table.
+Three defects were identified during manual test execution.
 
 | Defect ID | Related Test ID | Module | Description | Severity | Priority | Status |
 |-----------|-----------------|--------|-------------|----------|----------|--------|
-| — | — | — | No confirmed defects recorded yet | — | — | — |
+| DEF_01 | CHR_01 | Charity Browsing | Water Wells for All charity image failed to load | Minor | Medium | Open |
+| DEF_02 | DSH_03 | Donor Dashboard and Receipts | Authenticated donor unable to access donation receipt | Major | High | Open |
+| DEF_03 | TRN_01, TRN_02 | Transparency Dashboard | Clicking Impact does not open the transparency page | Major | High | Open |
 
-Individual defect reports will be maintained in:
+Individual defect reports are maintained in:
 
 `04_Defect_Reports/`
 
-Each defect report will include:
+Each defect report contains:
 
 - Defect ID and title.
-- Related test case ID.
+- Related test case IDs.
 - Module name.
-- Preconditions.
+- Defect description.
 - Steps to reproduce.
 - Expected result.
 - Actual result.
 - Severity and priority.
 - Defect status.
 - Reported date.
-- Reported by.
 - Screenshot evidence.
+- Possible cause.
+- Recommended fix.
 
-Known application limitations will be distinguished from newly identified defects.
+All three defects remain open. No application fixes or defect
+retesting were performed during this testing phase.
+
+TRN_02 was blocked due to DEF_03 and was not recorded as a
+separate defect.
+
+Known application limitations, including Stripe simulation mode,
+were distinguished from newly identified functional defects.
 
 ## 17. Test Execution Log
 
-The execution log records the actual testing activities performed by the team members.
+The following table records the testing activities and module-wise
+execution results.
 
-| Session | Actual Date | Executed By | Module / Test IDs | Observations |
-|---------|-------------|-------------|-------------------|--------------|
-| 1 | Pending | Dikshith S | Registration | Pending |
-| 2 | Pending | Dikshith S | Login and Logout | Pending |
-| 3 | Pending | Dikshith S | Charity Browsing | Pending |
-| 4 | Pending | Akshay Kumar | One-Time Donation | Pending |
-| 5 | Pending | Akshay Kumar | Recurring Donation | Pending |
-| 6 | Pending | Akshay Kumar | Donor Dashboard and Receipts | Pending |
-| 7 | Pending | Akshay Kumar | Transparency Dashboard | Pending |
+| Session | Actual Date | Assigned Team Member | Module / Test IDs | Observations |
+|---------|-------------|----------------------|-------------------|--------------|
+| 1 | 02/12/2026 – 03/12/2026 | Dikshith S | Registration (REG_01 – REG_06) | 6 passed |
+| 2 | 02/12/2026 – 03/12/2026 | Dikshith S | Login and Logout (LOG_01 – LOG_05) | 5 passed |
+| 3 | 02/12/2026 – 03/12/2026 | Dikshith S | Charity Browsing (CHR_01 – CHR_04) | 3 passed, 1 failed; DEF_01 identified |
+| 4 | 02/12/2026 – 03/12/2026 | Akshay Kumar | One-Time Donation (DON_01 – DON_06) | 6 passed |
+| 5 | 03/12/2026 | Akshay Kumar | Recurring Donation (REC_01 – REC_04) | 4 passed |
+| 6 | 03/12/2026 | Akshay Kumar | Donor Dashboard and Receipts (DSH_01 – DSH_03) | 2 passed, 1 failed; DEF_02 identified |
+| 7 | 03/12/2026 | Akshay Kumar | Transparency Dashboard (TRN_01 – TRN_02) | 1 failed, 1 blocked; DEF_03 identified |
 
-The assigned team members represent the planned division of responsibilities. Actual execution details will be updated after testing.
+The assigned team members represent the planned division of
+testing responsibilities. Individual execution ownership and
+exact session dates are subject to team confirmation.
+
+Screenshot evidence and observed results were recorded for all
+30 manual test cases, including the blocked test case.
 
 ## 18. Execution Issues and Observations
 
-The following information will be recorded during testing:
+The following observations were recorded during manual testing:
 
-- Application behavior observed during execution.
-- Input validation issues.
-- Authentication and authorization issues.
-- Donation processing issues.
-- Dashboard and receipt-related issues.
-- Environmental issues affecting test execution.
-- Differences between expected and actual behavior.
-- Known application limitations.
-- Blocked test cases and their reasons.
+### 18.1 Registration and Authentication
 
-Detailed observations will be added after executing the corresponding test cases.
+- Valid registration and login functionality worked as expected.
+- Invalid email addresses, empty fields and duplicate email
+  registrations were successfully rejected.
+- The minimum password length of six characters was verified.
+- Invalid login credentials were rejected.
+- Logout successfully restricted access to the protected dashboard.
+
+### 18.2 Charity Browsing
+
+- All three seeded charities were displayed.
+- Charity details and fundraising information were accessible.
+- Fundraising percentages were consistent with the displayed
+  goal and raised amounts in the tested scenario.
+- The Water Wells for All charity image failed to load.
+- The broken charity image was documented as DEF_01.
+
+### 18.3 Donation Processing
+
+- Valid one-time and recurring donation requests were recorded
+  successfully in simulation mode.
+- Negative, zero and empty donation amounts were prevented
+  through frontend validation.
+- The minimum donation amount of 5 USD was verified.
+- Unauthenticated users were redirected to the Sign In page.
+- The donation form reset to its default amount after successful
+  submission, while the recorded donation amount remained correct.
+- Recurring donations appeared with a pending status because
+  Stripe was not configured.
+
+### 18.4 Donor Dashboard and Receipts
+
+- Donation history was displayed successfully.
+- Charity names, donation amounts and donation types matched
+  the submitted information.
+- Accessing a successful donation receipt returned an
+  "Authentication required" error.
+- The receipt accessibility issue was documented as DEF_02.
+
+### 18.5 Transparency Dashboard
+
+- Clicking Impact did not display the transparency dashboard.
+- The application remained on the existing Dashboard page.
+- The navigation failure was documented as DEF_03.
+- TRN_02 was blocked because fund allocation information
+  could not be accessed for verification.
+
+### 18.6 Testing Limitations
+
+- All donation transactions were tested in simulation mode.
+- Live Stripe payment processing was not tested.
+- Actual recurring payment deductions were not verified.
+- Backend API validation will be verified separately using Postman.
+- No application source-code modifications were performed.
+- Identified defects remain open and require resolution
+  before retesting.
 
 ## 19. API Automation Execution Reference
 
-The 10 API automation test cases designed in the Test Case Design document will be executed using Postman.
+The 10 API automation test cases designed in the Test Case Design
+document will be executed using Postman.
 
 | Parameter | Details |
 |-----------|---------|
@@ -506,17 +614,46 @@ The manual and API automation results will be combined in:
 
 ## 20. Conclusion
 
-This document provides a structured approach for recording the execution of 30 manual test cases across seven functional modules of the GivingTree application.
+Manual functional testing of the GivingTree application was
+completed across seven application modules using 30 planned
+test cases.
 
-The test execution process will evaluate the application by comparing actual results with expected results and documenting any identified defects.
+Out of the 30 test cases, 26 passed, 3 failed and 1 was blocked.
+The overall execution percentage was 96.67%, with a pass
+percentage of 89.66% among executed test cases.
 
-Screenshot evidence will be collected to support the recorded results.
+Registration, authentication, charity browsing, donation
+processing and donation history functionality generally worked
+as expected within the tested scenarios.
 
-The final execution metrics, defect statistics and application quality assessment will be prepared after completing manual testing and Postman API automation testing.
+Three defects were identified:
 
-**Current Execution Status:** Not Started
+- DEF_01: Charity image loading failure.
+- DEF_02: Donation receipt authentication error.
+- DEF_03: Impact page navigation failure.
 
-**Final Assessment:** Pending Test Execution
+All identified defects were documented with corresponding
+screenshot evidence and remain open for resolution.
+
+The application demonstrated satisfactory functionality in most
+tested scenarios. However, the receipt accessibility and
+transparency navigation issues require resolution to improve
+application reliability and user experience.
+
+The final application quality assessment will be prepared
+after completing the additional 10 Postman API automation
+test cases.
+
+**Current Execution Status:** Manual Testing Completed
+
+**Manual Test Result:** 26 Passed, 3 Failed, 1 Blocked
+
+**Defects Identified:** 3
+
+**API Automation Status:** Pending
+
+**Final Assessment:** Manual testing completed with open defects;
+combined assessment pending API automation testing.
 
 ---
 
