@@ -20,6 +20,7 @@
 - Operating System: Windows
 - Browser: Brave
 - Environment: Local Development
+- Application URL: http://localhost:5173
 
 ## 3. Preconditions
 
@@ -36,36 +37,33 @@
 
 ## 5. Expected Result
 
-The charity image should load and display correctly
-along with its name, description and fundraising details.
+All charity cards should display their respective images correctly along with their charity details and fundraising information.
 
 ## 6. Actual Result
 
-The Water Wells for All charity card displays a broken
-image icon instead of the intended image. Other charity
-details are displayed correctly.
+The Water Wells for All charity card displays a broken image icon instead of its intended image, while the other two charity images are displayed correctly.
 
 ## 7. Impact
 
-The missing image affects the visual appearance and user
-experience of the charity listing. Charity information
-and action buttons remain visible.
+The defect affects visual consistency and user experience. However, charity information and action buttons remain visible. Hence, it is classified as Minor severity and Low priority.
 
 ## 8. Screenshot Evidence
+
+**Filename:** CHR_01_Charity_Listing.png
+
+**Location:** `07_Screenshots/Charity_Browsing/`
 
 ![Broken Charity Image](../07_Screenshots/Charity_Browsing/CHR_01_Charity_Listing.png)
 
 ## 9. Suggested Resolution
 
-Verify the charity image URL and resource availability.
-Provide a fallback image if the original image fails to load.
+- Verify the image URL and resource availability.
+- Provide a fallback image if the original image fails to load.
 
 ## 10. Retest Status
 
-Pending.
+Pending — no fix has been implemented.
 
 ## 11. Remarks
 
-The defect was identified during manual testing of the
-Charity Browsing module. The root cause has not been
-confirmed, and no application code was modified.
+The defect was identified during CHR_01 manual testing. The root cause has not been confirmed, and no application code was modified.
