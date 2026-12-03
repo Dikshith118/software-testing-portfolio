@@ -182,40 +182,45 @@ Location: `07_Screenshots/Login/`
 
 ---
 
----
-
 ## 8. Charity Browsing — Test Execution
 
 **Module:** Charity Browsing
 
 **Total Test Cases:** 4
 
+**Planned Execution Date:** 25/11/2026
+
 **Precondition:** Seeded charity data is available.
 
 | Test ID | Test Scenario | Expected Result | Actual Result | Status | Defect ID |
 |---------|---------------|-----------------|---------------|--------|-----------|
-| CHR_01 | View available charities | Available charities displayed | Pending | Not Executed | — |
-| CHR_02 | View charity details | Correct charity details displayed | Pending | Not Executed | — |
-| CHR_03 | Verify fundraising goal | Goal matches corresponding source data | Pending | Not Executed | — |
-| CHR_04 | Navigate between charities | Newly selected charity details displayed | Pending | Not Executed | — |
+| CHR_01 | View available charities | Available charities displayed correctly with their images | All three charities were displayed, but the Water Wells for All charity image failed to load. | Fail | DEF_01 |
+| CHR_02 | View charity details | Correct charity details displayed | Selected charity description, donation needs, fundraising goals and transparency updates were displayed correctly. | Pass | — |
+| CHR_03 | Verify fundraising goal | Fundraising percentage matches the displayed goal and raised amount | The fundraising target of $18,000 and raised amount of $6,200 resulted in 34.44%, matching the displayed 34% after rounding. | Pass | — |
+| CHR_04 | Navigate between charities | Newly selected charity details displayed | Navigation between all three charities was successful, and the corresponding charity details were displayed correctly. | Pass | — |
 
 ### Screenshot Evidence
 
 Location: `07_Screenshots/Charity_Browsing/`
 
-| Test ID | Planned Screenshot | Evidence Status |
-|---------|--------------------|-----------------|
-| CHR_01 | CHR_01.png | Pending |
-| CHR_02 | CHR_02.png | Pending |
-| CHR_03 | CHR_03.png | Pending |
-| CHR_04 | CHR_04.png | Pending |
+| Test ID | Screenshot Filename | Evidence Status |
+|---------|---------------------|-----------------|
+| CHR_01 | CHR_01_Charity_Listing.png | Captured |
+| CHR_02 | CHR_02_Charity_Details.png | Captured |
+| CHR_03 | CHR_03_Fundraising_Goal.png | Captured |
+| CHR_04 | CHR_04_01_Harvest_Together.png | Captured |
+| CHR_04 | CHR_04_02_Water_Wells.png | Captured |
+| CHR_04 | CHR_04_03_STEM_Sisters.png | Captured |
 
 ### Module Observations
 
-To be updated after execution.
+- Charity listings and corresponding charity details were displayed successfully.
+- Fundraising percentage was consistent with the displayed fundraising goal and raised amount.
+- Navigation between different charities worked as expected.
+- A broken image was identified for Water Wells for All and documented as DEF_01.
+- Three test cases passed and one failed.
 
 ---
-
 ## 9. One-Time Donation — Test Execution
 
 **Module:** One-Time Donation
