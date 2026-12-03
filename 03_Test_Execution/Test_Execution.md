@@ -274,25 +274,31 @@ Location: `07_Screenshots/One_Time_Donation/`
 
 | Test ID | Test Scenario | Expected Result | Actual Result | Status | Defect ID |
 |---------|---------------|-----------------|---------------|--------|-----------|
-| REC_01 | Valid recurring donation | Recurring donation request accepted | Pending | Not Executed | — |
-| REC_02 | Negative recurring amount | Request rejected | Pending | Not Executed | — |
-| REC_03 | Zero recurring amount | Request rejected | Pending | Not Executed | — |
-| REC_04 | Switch donation type | Request uses recurring donation type | Pending | Not Executed | — |
+| REC_01 | Valid recurring donation | Recurring donation request accepted | Recurring donation was recorded successfully in simulation mode. | Pass | — |
+| REC_02 | Negative recurring amount | Request rejected | Negative amount of -$10 was prevented by input validation with Monthly frequency selected. | Pass | — ||
+| REC_03 | Zero recurring amount | Request rejected | Zero amount was rejected with the validation message "Value must be greater than or equal to 5." | Pass | — |
+| REC_04 | Switch donation type | Request uses recurring donation type | Frequency was switched from One-time to Monthly, and the $25 recurring donation was verified in the donor dashboard. | Pass | — |
 
 ### Screenshot Evidence
 
 Location: `07_Screenshots/Recurring_Donation/`
 
-| Test ID | Planned Screenshot | Evidence Status |
-|---------|--------------------|-----------------|
-| REC_01 | REC_01.png | Pending |
-| REC_02 | REC_02.png | Pending |
-| REC_03 | REC_03.png | Pending |
-| REC_04 | REC_04.png | Pending |
+| Test ID | Screenshot | Evidence Status |
+|---------|------------|-----------------|
+| REC_01 | REC_01_Valid_Recurring_Donation.png | Captured |
+| REC_02 | REC_02_Negative_Amount.png | Captured |
+| REC_03 | REC_03_Zero_Amount.png | Captured |
+| REC_04 | REC_04_Frequency_Switching.png | Captured |
+| REC_04 | REC_04_Dashboard_Verification.png | Captured |
 
 ### Module Observations
 
-To be updated after execution.
+- Valid recurring donation requests were recorded successfully.
+- Negative and zero donation amounts were prevented through input validation.
+- The minimum donation amount enforced by the interface is $5.
+- Switching from one-time to monthly donation worked correctly.
+- Recurring donations appeared with a pending status because Stripe was not configured.
+- No new functional defects were confirmed during this module.
 
 ---
 
