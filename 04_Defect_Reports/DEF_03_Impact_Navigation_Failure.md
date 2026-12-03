@@ -6,7 +6,7 @@
 |-------|---------|
 | Defect ID | DEF_03 |
 | Module | Transparency and Impact |
-| Test Case ID | TRN_01 |
+| Test Case IDs | TRN_01, TRN_02 |
 | Defect Type | Functional / Navigation |
 | Severity | Major |
 | Priority | High |
@@ -36,6 +36,10 @@ and fund allocation information.
 The application remains on the Dashboard after clicking
 Impact. Transparency and fund allocation information
 is not displayed.
+
+- TRN_01: Fail — Impact page is inaccessible.
+- TRN_02: Blocked — Fund allocation data consistency
+  cannot be verified due to the navigation failure.
 
 ## Screenshot Evidence
 
