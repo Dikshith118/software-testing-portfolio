@@ -10,7 +10,7 @@
 | College | M. S. Ramaiah Institute of Technology |
 | Department | Information Science and Engineering |
 | Planned Date | 25/11/2026 |
-| Actual Execution Date | 02/12/2026 – 03/12/2026 |
+| Actual Execution Date | 25/11/2026 |
 | Version | 1.0 |
 | Testing Type | Manual Functional Testing |
 | Total Test Cases | 30 |
