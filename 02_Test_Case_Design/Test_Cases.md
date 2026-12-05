@@ -1,259 +1,575 @@
-# Test Case Design — GivingTree
+# Test Plan — GivingTree
 
-| Item                   | Details                                           |
-|------------------------|---------------------------------------------------|
-| Subject                | Software Testing                                  |
-| Project                | Online Donation and Fundraising Management System |
-| Application Under Test | GivingTree                                        |
-| Team Member 1          | Dikshith S (1MS24IS406)                           |
-| Team Member 2          | Akshay Kumar (1MS24IS403)                         |
-| Planned Date           | 25/11/2026                                        |
-| Version                | 1.0                                               |
-| Manual Test Cases      | 30                                                |
-| Postman API Test Cases | 10                                                |
-| Total                  | 40                                                |
+| Item | Details |
+|------|---------|
+| Subject | Software Testing |
+| Project | Online Donation and Fundraising Management System |
+| Application Under Test | GivingTree |
+| Team Member 1 | Dikshith S (1MS24IS406) |
+| Team Member 2 | Akshay Kumar (1MS24IS403) |
+| College | M. S. Ramaiah Institute of Technology |
+| Department | Information Science and Engineering |
+| Semester | VII |
+| Planned Date | 25/11/2026 |
+| Version | 1.0 |
+| Manual Test Cases | 30 |
+| Postman API Test Cases | 10 |
+| Total Planned Test Cases | 40 |
+
+---
 
 ## 1. Introduction
 
-This document defines manual black-box and Postman API test scenarios for GivingTree. Expected results describe intended behavior, not observed results. Actual results, dates, defects and evidence will be recorded during execution.
+This test plan defines the objectives, scope, testing strategy,
+resources, environment and deliverables for testing the
+GivingTree application.
 
-## 2. Testing Techniques
+GivingTree is a web-based non-profit donation platform that
+allows users to explore charitable organizations, register
+as donors, make one-time and recurring donations, view
+donation history and access transparency information.
 
-| Technique                      | Description                             |
-|--------------------------------|-----------------------------------------|
-| EP — Equivalence Partitioning  | Valid and invalid input classes         |
-| BVA — Boundary Value Analysis  | Values at and near defined limits       |
-| DTT — Decision Table Testing   | Combinations of conditions and outcomes |
-| STT — State Transition Testing | Changes between application states      |
+The application will be evaluated using manual functional
+testing and Postman API automation testing to identify
+functional defects and assess application reliability
+within the selected testing scope.
 
-## 3. Preconditions
+## 2. Application Under Test
 
-- MongoDB is running with three seeded charities.
-- Frontend: http://localhost:5173; backend: http://localhost:5000.
-- Stripe simulation mode is enabled; no real payments are made.
-- Brave browser and Postman are available.
-- Use dummy accounts and record actual execution dates.
-- Confirm password and donation limits, recurring intervals, API payloads and receipt eligibility before execution. If a requirement cannot be established, mark the affected test blocked or revise it with a documented reason.
+| Parameter | Details |
+|-----------|---------|
+| Application Name | GivingTree |
+| Application Type | Web Application |
+| Domain | Online Donation and Fundraising |
+| Architecture | MERN Stack |
+| Frontend | React with Vite |
+| Backend | Node.js and Express.js |
+| Database | MongoDB |
+| Authentication | JSON Web Token (JWT) |
+| Payment Integration | Stripe |
+| Testing Environment | Local Development Environment |
+| Payment Testing Mode | Simulation Mode |
 
-## 4. Test Data
+### Application Source
 
-| Parameter          | Value                                                    |
-|--------------------|----------------------------------------------------------|
-| Name               | Test Donor                                               |
-| Email              | <donor.test@example.com> (use a fresh address if needed) |
-| Password           | Test@12345                                               |
-| Invalid email      | donortest                                                |
-| Incorrect password | Wrong@123                                                |
-| Valid donation     | 50 USD (confirm displayed currency)                      |
-| Negative donation  | -10                                                      |
-| Zero donation      | 0                                                        |
-| L                  | Confirmed minimum password length                        |
-| M                  | Confirmed minimum donation amount                        |
+GitHub Repository:
 
-## 5. User Registration
+https://github.com/tmrinvee/Non-Profit-Donation-Platform-with-MERN
 
-Precondition: Logged out; registration page accessible.
+### Application Overview
 
-| Test ID | Technique | Scenario                | Test Data / Steps                                                | Expected Result                               |
-|---------|-----------|-------------------------|------------------------------------------------------------------|-----------------------------------------------|
-| REG_01  | EP        | Valid registration      | Enter valid name, fresh email and password; submit               | Account created successfully                  |
-| REG_02  | EP        | Invalid email           | Enter donortest with otherwise valid details; submit             | Registration rejected with validation message |
-| REG_03  | EP        | Empty fields            | Leave required fields empty; submit                              | Registration prevented                        |
-| REG_04  | DTT       | Duplicate email         | Submit an existing email with otherwise valid details            | Duplicate registration rejected               |
-| REG_05  | BVA       | Password below minimum  | Use fresh email and password of L-1 characters                   | Registration rejected                         |
-| REG_06  | BVA       | Minimum password length | Use fresh email and password of L characters meeting other rules | Registration succeeds                         |
+GivingTree provides a platform for donors to discover
+charitable organizations and contribute towards fundraising
+initiatives.
 
-## 6. Login and Logout
+The application supports:
 
-Precondition: Registered donor account exists.
+- User registration and authentication.
+- Charity browsing and fundraising information.
+- One-time and recurring donations.
+- Donor dashboard and donation history.
+- Donation receipt accessibility.
+- Transparency and fund allocation information.
 
-| Test ID | Technique | Scenario                       | Test Data / Steps                                  | Expected Result                          |
-|---------|-----------|--------------------------------|----------------------------------------------------|------------------------------------------|
-| LOG_01  | DTT       | Valid login                    | Enter registered email and correct password        | User authenticated                       |
-| LOG_02  | DTT       | Incorrect password             | Enter registered email and wrong password          | Login rejected with error                |
-| LOG_03  | DTT       | Unregistered email             | Enter unregistered email and valid-format password | Login rejected                           |
-| LOG_04  | EP        | Empty credentials              | Leave both fields empty; submit                    | Login prevented                          |
-| LOG_05  | STT       | Logout and protected dashboard | Login, logout, then attempt dashboard access       | Protected donor information inaccessible |
+---
 
-## 7. Charity Browsing
+## 3. Testing Objectives
 
-Precondition: Seeded charity data available.
+The main objectives of testing are:
 
-| Test ID | Technique | Scenario             | Test Data / Steps                                     | Expected Result                   |
-|---------|-----------|----------------------|-------------------------------------------------------|-----------------------------------|
-| CHR_01  | EP        | View charities       | Open Discover                                         | Available charities displayed     |
-| CHR_02  | EP        | View charity details | Select a charity                                      | Correct charity details displayed |
-| CHR_03  | EP        | Fundraising goal     | Compare displayed goal with corresponding source data | Goal matches source data          |
-| CHR_04  | STT       | Switch charities     | Open charity, return to Discover, select another      | New charity details displayed     |
+- Verify the functional behavior of the application.
+- Validate user registration and authentication.
+- Verify charity browsing and fundraising information.
+- Validate one-time and recurring donation workflows.
+- Verify donation amount and password input validation.
+- Verify donation history and receipt accessibility.
+- Validate transparency dashboard functionality.
+- Verify backend API responses and authentication.
+- Identify and document application defects.
+- Record test execution results with screenshot evidence.
+- Prepare a consolidated test summary report.
 
-## 8. One-Time Donation
+## 4. Testing Scope
 
-Precondition: Authenticated donor and available charity; simulation mode.
+### 4.1 In-Scope Features
 
-| Test ID | Technique | Scenario                 | Test Data / Steps                                  | Expected Result                                |
-|---------|-----------|--------------------------|----------------------------------------------------|------------------------------------------------|
-| DON_01  | EP        | Valid donation           | Select charity; enter 50; submit one-time donation | Simulated donation accepted                    |
-| DON_02  | EP        | Negative amount          | Enter -10; submit                                  | Donation rejected                              |
-| DON_03  | BVA       | Zero amount              | Enter 0; submit                                    | Donation rejected                              |
-| DON_04  | EP        | Empty amount             | Clear amount; submit                               | Donation prevented                             |
-| DON_05  | BVA       | Minimum valid amount     | Enter confirmed minimum M; submit                  | Donation accepted                              |
-| DON_06  | DTT       | Unauthenticated donation | Logout; attempt valid donation                     | Authentication required for protected donation |
+| Module | Features to be Tested |
+|--------|-----------------------|
+| User Registration | Valid registration, invalid email, empty fields, duplicate email and password validation |
+| Login and Logout | Valid login, invalid credentials, logout and protected dashboard access |
+| Charity Browsing | Charity listings, charity details, fundraising goals and navigation |
+| One-Time Donation | Valid donations, invalid amounts, minimum amount and authentication requirements |
+| Recurring Donation | Valid recurring donations, invalid amounts and frequency switching |
+| Donor Dashboard and Receipts | Donation history, donation details and receipt accessibility |
+| Transparency Dashboard | Impact page navigation, fund allocation and data consistency |
+| API Automation | Registration, authentication, charity retrieval, donation processing and transparency APIs |
 
-## 9. Recurring Donation
+### 4.2 Out-of-Scope Features
 
-Precondition: Authenticated donor; simulation mode.
+- Live Stripe payment processing.
+- Actual financial transactions and recurring deductions.
+- Administrative dashboard and charity management.
+- Performance and load testing.
+- Comprehensive security and penetration testing.
+- Cross-browser and mobile device compatibility testing.
+- Production deployment testing.
+- Source-code modification and defect fixing.
 
-| Test ID | Technique | Scenario                  | Test Data / Steps                                             | Expected Result             |
-|---------|-----------|---------------------------|---------------------------------------------------------------|-----------------------------|
-| REC_01  | EP        | Valid recurring donation  | Enter 25 and select supported interval if available; submit   | Recurring request accepted  |
-| REC_02  | EP        | Negative recurring amount | Enter -10; submit                                             | Request rejected            |
-| REC_03  | BVA       | Zero recurring amount     | Enter 0; submit                                               | Request rejected            |
-| REC_04  | STT       | Switch donation type      | Select one-time, switch to recurring and submit valid details | Request uses recurring type |
+Testing is limited to the selected functional scenarios
+and the local application environment.
 
-## 10. Donor Dashboard and Receipts
+---
 
-Precondition: Authenticated donor with simulated donation record.
+## 5. Testing Strategy
 
-| Test ID | Technique | Scenario         | Test Data / Steps                                      | Expected Result               |
-|---------|-----------|------------------|--------------------------------------------------------|-------------------------------|
-| DSH_01  | STT       | Donation history | Complete valid donation; open dashboard                | New donation record displayed |
-| DSH_02  | EP        | Donation details | Compare record with submitted charity, amount and type | Details match submitted data  |
-| DSH_03  | EP        | Receipt access   | Open receipt for an eligible donation                  | Correct receipt accessible    |
+### 5.1 Manual Functional Testing
 
-## 11. Transparency Dashboard
+Manual black-box testing will be performed through the
+GivingTree user interface.
 
-Precondition: Charity and fundraising information available.
+Test cases will be executed by providing valid and invalid
+inputs, performing application workflows and comparing
+actual results with expected results.
 
-| Test ID | Technique | Scenario          | Test Data / Steps                                                            | Expected Result                           |
-|---------|-----------|-------------------|------------------------------------------------------------------------------|-------------------------------------------|
-| TRN_01  | EP        | View transparency | Open Impact page                                                             | Fund allocation information displayed     |
-| TRN_02  | EP        | Data consistency  | Compare displayed allocation and charity data with corresponding source data | Displayed information matches source data |
+A total of 30 manual test cases will be executed across
+seven functional modules.
 
-## 12. Decision Tables
+### 5.2 API Automation Testing
 
-### 12.1 Login
+Postman will be used to test the REST API endpoints of
+the GivingTree backend.
 
-| Condition / Action       | R1     | R2     | R3     | R4     |
-|--------------------------|--------|--------|--------|--------|
-| Required fields provided | Yes    | Yes    | Yes    | No     |
-| Registered email         | Yes    | Yes    | No     | N/A    |
-| Correct password         | Yes    | No     | N/A    | N/A    |
-| Allow login              | Yes    | No     | No     | No     |
-| Test ID                  | LOG_01 | LOG_02 | LOG_03 | LOG_04 |
+JavaScript assertions will be implemented to automatically
+validate:
 
-### 12.2 Registration
+- HTTP status codes.
+- Response body structure.
+- Expected success and error messages.
+- JWT authentication responses.
+- Charity and donation data.
+- Invalid input rejection.
+- Unauthorized request rejection.
 
-| Condition / Action       | R1     | R2     | R3     | R4     |
-|--------------------------|--------|--------|--------|--------|
-| Required fields provided | Yes    | Yes    | Yes    | No     |
-| Valid email format       | Yes    | No     | Yes    | N/A    |
-| Email already registered | No     | N/A    | Yes    | N/A    |
-| Valid password           | Yes    | Yes    | Yes    | N/A    |
-| Allow registration       | Yes    | No     | No     | No     |
-| Test ID                  | REG_01 | REG_02 | REG_04 | REG_03 |
+A total of 10 API test cases will be executed.
 
-### 12.3 Donation
+### 5.3 Testing Approach
 
-| Condition / Action | R1     | R2     | R3     | R4     |
-|--------------------|--------|--------|--------|--------|
-| Authenticated      | Yes    | Yes    | Yes    | No     |
-| Valid charity      | Yes    | Yes    | Yes    | Yes    |
-| Amount provided    | Yes    | Yes    | No     | Yes    |
-| Valid amount       | Yes    | No     | N/A    | Yes    |
-| Allow donation     | Yes    | No     | No     | No     |
-| Test ID            | DON_01 | DON_02 | DON_04 | DON_06 |
+The testing process will follow the sequence below:
 
-## 13. Boundary Value Analysis
+1. Understand the application and its functionality.
+2. Identify functional modules and testing scope.
+3. Prepare the test plan.
+4. Design manual and API test cases.
+5. Configure the local testing environment.
+6. Execute manual test cases.
+7. Record actual results and screenshot evidence.
+8. Identify and document defects.
+9. Execute Postman API tests and automated assertions.
+10. Prepare the final test summary and conclusion.
 
-| Input            | Boundary | Expected Result                 | Test ID |
-|------------------|----------|---------------------------------|---------|
-| Password         | L-1      | Reject                          | REG_05  |
-| Password         | L        | Accept if other rules satisfied | REG_06  |
-| One-time amount  | 0        | Reject                          | DON_03  |
-| One-time amount  | M        | Accept                          | DON_05  |
-| Recurring amount | 0        | Reject                          | REC_03  |
+---
 
-L and M must be confirmed. Zero is a lower-bound probe; if the actual minimum is greater than the smallest supported positive increment, revise the zero cases to the immediately adjacent invalid boundary for formal BVA and document the change.
+## 6. Test Design Techniques
 
-## 14. State Transition Testing
+The following black-box test design techniques will be
+used for manual functional testing.
 
-### 14.1 Authentication
+| Technique | Description | Application |
+|-----------|-------------|-------------|
+| Equivalence Partitioning (EP) | Divides inputs into valid and invalid classes | Registration, donation amounts and charity browsing |
+| Boundary Value Analysis (BVA) | Tests values at or near input boundaries | Password length and donation amount validation |
+| Decision Table Testing (DTT) | Evaluates combinations of conditions and outcomes | Registration, login and donation authentication |
+| State Transition Testing (STT) | Verifies transitions between application states | Login, logout, charity navigation and donation workflows |
 
-``` mermaid
-stateDiagram-v2
-    [*] --> LoggedOut
-    LoggedOut --> LoggedIn: Valid credentials
-    LoggedOut --> LoggedOut: Invalid credentials
-    LoggedIn --> Dashboard: Access dashboard
-    Dashboard --> LoggedOut: Logout
-    LoggedIn --> LoggedOut: Logout
+### Planned Technique Distribution
+
+| Testing Technique | Planned Manual Test Cases |
+|-------------------|--------------------------:|
+| Equivalence Partitioning | 16 |
+| Boundary Value Analysis | 5 |
+| Decision Table Testing | 5 |
+| State Transition Testing | 4 |
+| **Total** | **30** |
+
+The technique distribution represents the primary
+classification of each designed manual test case.
+
+Boundary values will be confirmed against the application
+before execution. Zero-value donation tests are included
+as lower-bound invalid-input probes.
+
+Detailed test cases, decision tables, boundary values
+and state transition diagrams are maintained in:
+
+`02_Test_Case_Design/Test_Cases.md`
+
+## 7. Test Case Distribution
+
+### 7.1 Manual Functional Test Cases
+
+| Module | Test Case IDs | Planned Test Cases |
+|--------|---------------|-------------------:|
+| User Registration | REG_01 – REG_06 | 6 |
+| Login and Logout | LOG_01 – LOG_05 | 5 |
+| Charity Browsing | CHR_01 – CHR_04 | 4 |
+| One-Time Donation | DON_01 – DON_06 | 6 |
+| Recurring Donation | REC_01 – REC_04 | 4 |
+| Donor Dashboard and Receipts | DSH_01 – DSH_03 | 3 |
+| Transparency Dashboard | TRN_01 – TRN_02 | 2 |
+| **Total** | | **30** |
+
+### 7.2 Postman API Test Cases
+
+| Module | Test Case IDs | Planned Test Cases |
+|--------|---------------|-------------------:|
+| User Registration | PM_01 – PM_02 | 2 |
+| Authentication | PM_03 – PM_04 | 2 |
+| Charity Browsing | PM_05 | 1 |
+| Donation Processing | PM_06 – PM_09 | 4 |
+| Transparency Dashboard | PM_10 | 1 |
+| **Total** | | **10** |
+
+### 7.3 Overall Test Case Distribution
+
+| Testing Type | Planned Test Cases |
+|--------------|-------------------:|
+| Manual Functional Testing | 30 |
+| Postman API Automation Testing | 10 |
+| **Total** | **40** |
+
+---
+
+## 8. Test Environment
+
+| Parameter | Details |
+|-----------|---------|
+| Operating System | Windows |
+| Browser | Brave |
+| IDE | Kiro |
+| Frontend Framework | React with Vite |
+| Backend Framework | Node.js and Express.js |
+| Node.js Version | v22.14.0 |
+| npm Version | 10.9.2 |
+| Database | MongoDB 8.0.9 |
+| Frontend URL | http://localhost:5173 |
+| Backend URL | http://localhost:5000 |
+| API Testing Tool | Postman |
+| Assertion Language | JavaScript |
+| API Data Format | JSON |
+| Authentication | JWT Bearer Token |
+| Payment Mode | Stripe Simulation Mode |
+| Sample Data | Three seeded charities |
+| Documentation | Markdown |
+| Version Control | Git and GitHub |
+
+### Environment Requirements
+
+- MongoDB service must be running.
+- Frontend and backend servers must be accessible.
+- Seeded charity data must be available.
+- Stripe simulation mode must be configured.
+- Test donor accounts must be available.
+- Postman must be installed and configured.
+- Screenshot evidence folders must be prepared.
+
+## 9. Test Data
+
+| Parameter | Test Data |
+|-----------|-----------|
+| Valid Name | Test Donor |
+| Valid Email | donor.test@example.com |
+| Valid Password | Test@12345 |
+| Invalid Email | donortest |
+| Incorrect Password | Wrong@123 |
+| Unregistered Email | unknown.donor@example.com |
+| Valid One-Time Donation | 50 USD |
+| Valid Recurring Donation | 25 USD |
+| Negative Donation Amount | -10 USD |
+| Zero Donation Amount | 0 USD |
+| Minimum Password Length (L) | 6 characters |
+| Below Minimum Password Length (L-1) | 5 characters |
+| Minimum Donation Amount (M) | 5 USD |
+| Recurring Interval | Monthly |
+| API Test Email | postman.donor001@example.com |
+| API Invalid Password | WrongPassword@123 |
+
+The password and donation amount limits must be verified
+against the application before executing boundary tests.
+
+Fresh test email addresses will be used wherever necessary
+to avoid conflicts with existing donor accounts.
+
+Only dummy test data will be used. No real donor information,
+payment credentials or financial transactions are involved.
+
+---
+
+## 10. Entry and Exit Criteria
+
+### 10.1 Entry Criteria
+
+Testing can begin when:
+
+- The application source code is available.
+- Frontend, backend and database services are running.
+- Seeded charity data is available.
+- Test plan and test cases are prepared.
+- Required test data is available.
+- Payment simulation mode is configured.
+- Manual and API testing tools are ready.
+
+### 10.2 Exit Criteria
+
+The testing activity can be concluded when:
+
+- All 40 planned test cases have been accounted for.
+- Actual results and execution statuses are recorded.
+- Failed and blocked test cases are documented.
+- Identified defects are recorded with screenshot evidence.
+- Postman requests and automated assertion results are documented.
+- The Postman collection is exported without sensitive tokens.
+- Test execution metrics are calculated.
+- The final test summary and conclusion are prepared.
+
+Open defects do not prevent completion of the academic
+testing activity, provided they are properly documented.
+
+Completion of testing does not imply that the application
+is ready for production deployment.
+
+## 11. Test Execution and Defect Management
+
+### 11.1 Test Execution Status
+
+| Status | Description |
+|--------|-------------|
+| Pass | Actual result matches the expected result |
+| Fail | Actual result differs from the expected result |
+| Blocked | Test cannot be completed due to an existing defect or dependency |
+| Not Executed | Test case has not yet been executed |
+
+Manual execution results will be maintained in:
+
+`03_Test_Execution/Test_Execution.md`
+
+Postman API execution results will be maintained in:
+
+`05_Test_Automation/Postman_Tests.md`
+
+### 11.2 Defect Reporting
+
+Each identified defect will be assigned a unique defect ID
+and linked to its corresponding test case.
+
+Defect reports will contain:
+
+- Defect ID and title.
+- Related test case ID.
+- Module name.
+- Steps to reproduce.
+- Expected and actual results.
+- Severity and priority.
+- Defect status and reported date.
+- Screenshot evidence.
+- Possible cause and recommended fix.
+
+Individual defect reports will be maintained in:
+
+`04_Defect_Reports/`
+
+### 11.3 Defect Severity
+
+| Severity | Description |
+|----------|-------------|
+| Critical | Application or essential functionality becomes unusable |
+| Major | Important functionality fails or data integrity is affected |
+| Minor | Limited functional or visual issue |
+| Cosmetic | Appearance-related issue with minimal functional impact |
+
+### 11.4 Defect Priority
+
+| Priority | Description |
+|----------|-------------|
+| High | Requires immediate or early resolution |
+| Medium | Requires resolution within the normal development cycle |
+| Low | Can be resolved later without significant functional impact |
+
+Known application limitations will be distinguished from
+newly identified defects.
+
+Multiple test cases affected by the same defect will be
+linked to the existing defect report instead of creating
+duplicate defects.
+
+---
+
+## 12. Roles and Responsibilities
+
+The project will be completed by a team of two members.
+
+| Team Member | USN | Assigned Responsibilities |
+|-------------|-----|---------------------------|
+| Dikshith S | 1MS24IS406 | Application setup, registration testing, authentication testing, charity browsing, Postman API testing and repository documentation |
+| Akshay Kumar | 1MS24IS403 | One-time donation testing, recurring donation testing, dashboard and receipt testing, transparency testing, defect documentation and test summary |
+
+Both team members will contribute to:
+
+- Test planning and test case design.
+- Test execution and evidence collection.
+- Defect analysis and documentation.
+- GitHub repository maintenance.
+- Final project demonstration and viva preparation.
+
+The assignments represent the planned division of work.
+
+## 13. Test Schedule
+
+| Activity | Planned Date |
+|----------|--------------|
+| Application Selection and Setup | 25/11/2026 |
+| Test Planning | 25/11/2026 |
+| Test Case Design | 25/11/2026 |
+| Manual Test Execution | 25/11/2026 |
+| Defect Identification and Reporting | 25/11/2026 |
+| Postman API Automation Testing | 25/11/2026 |
+| Test Summary Preparation | 25/11/2026 |
+| GitHub Portfolio Documentation | 25/11/2026 |
+
+**Planned Completion Date:** 25/11/2026
+
+Actual execution dates and results will be recorded in the
+corresponding execution documents.
+
+## 14. Risks and Mitigation
+
+| Risk | Possible Impact | Mitigation |
+|------|-----------------|------------|
+| MongoDB service failure | Application data becomes inaccessible | Verify database service before execution |
+| Frontend or backend server failure | Test execution is interrupted | Restart services and verify application URLs |
+| Duplicate test accounts | Registration test conflicts | Use fresh test email addresses |
+| Stripe configuration unavailable | Live payment processing cannot be verified | Perform testing in simulation mode |
+| Invalid or expired JWT token | Protected API requests fail | Obtain a fresh token through valid login |
+| Missing or changed charity data | Donation and browsing tests may fail | Verify seeded charity data and valid charity IDs |
+| Existing functional defects | Dependent test cases may be blocked | Record the blocked status and link the relevant defect |
+| Missing screenshot evidence | Test results become difficult to verify | Capture evidence immediately after execution |
+| Exposure of sensitive tokens | Authentication information may be compromised | Redact tokens and remove secrets before GitHub upload |
+
+---
+
+## 15. Test Deliverables
+
+The following documents and supporting files will be
+maintained in the Software Testing Portfolio.
+
+| Deliverable | File or Folder |
+|-------------|----------------|
+| Project Overview | README.md |
+| Test Plan | 01_Test_Plan/Test_Plan.md |
+| Test Case Design | 02_Test_Case_Design/Test_Cases.md |
+| Manual Test Execution Report | 03_Test_Execution/Test_Execution.md |
+| Individual Defect Reports | 04_Defect_Reports/ |
+| Postman API Testing Report | 05_Test_Automation/Postman_Tests.md |
+| Executable Postman Collection | 05_Test_Automation/GivingTree_API_Tests.postman_collection.json |
+| Final Test Summary | 06_Test_Reports/Test_Summary.md |
+| Screenshot Evidence | 07_Screenshots/ |
+| Project Conclusion | Conclusion.md |
+
+### Repository Structure
+
+```text
+Software-Testing-Portfolio/
+│
+├── README.md
+│
+├── 01_Test_Plan/
+│   └── Test_Plan.md
+│
+├── 02_Test_Case_Design/
+│   └── Test_Cases.md
+│
+├── 03_Test_Execution/
+│   └── Test_Execution.md
+│
+├── 04_Defect_Reports/
+│   └── Individual Defect Reports
+│
+├── 05_Test_Automation/
+│   ├── Postman_Tests.md
+│   └── GivingTree_API_Tests.postman_collection.json
+│
+├── 06_Test_Reports/
+│   └── Test_Summary.md
+│
+├── 07_Screenshots/
+│   ├── Application_Setup/
+│   ├── Registration/
+│   ├── Login/
+│   ├── Charity_Browsing/
+│   ├── One_Time_Donation/
+│   ├── Recurring_Donation/
+│   ├── Donor_Dashboard/
+│   ├── Transparency/
+│   ├── Postman/
+│   └── Defects/
+│
+└── Conclusion.md
 ```
 
-Related cases: LOG_01, LOG_02, LOG_05.
+Manual and API testing results will be documented
+separately to avoid duplication.
 
-### 14.2 Donation Workflow
+The combined results will be maintained in the final
+test summary report.
 
-``` mermaid
-stateDiagram-v2
-    [*] --> CharitySelected
-    CharitySelected --> DonationForm
-    DonationForm --> DonationForm: Invalid input
-    DonationForm --> RequestSubmitted: Valid input
-    RequestSubmitted --> SimulationResult
-    SimulationResult --> Dashboard: View record
-```
+All deliverables will be maintained in the GitHub
+repository using meaningful commits.
 
-Related cases: DON_01, DON_02, DON_04, REC_04, DSH_01. Simulation acceptance does not imply real payment settlement.
+---
 
-## 15. Postman API Test Case Design
+## 16. Conclusion
 
-Base URL: `http://localhost:5000/api`. Use a fresh API test account, store the returned JWT as a collection variable, and retrieve a valid charity identifier. Use JSON request bodies where required. Confirm exact payload fields, response schemas and status codes against backend routes before implementing assertions; the status codes below are proposed expectations, not measured results.
+This test plan establishes a structured approach for
+evaluating the functional behavior of the GivingTree
+application.
 
-| Test ID | Method | Endpoint (relative to base URL) | Scenario / Input                                                 | Expected Result / Assertion                            |
-|---------|--------|---------------------------------|------------------------------------------------------------------|--------------------------------------------------------|
-| PM_01   | POST   | /auth/register                  | Valid name, fresh email, password                                | 201 or documented success code; account created        |
-| PM_02   | POST   | /auth/register                  | Repeat PM_01 email                                               | 400 or 409 as specified; duplicate rejected            |
-| PM_03   | POST   | /auth/login                     | Valid PM_01 credentials                                          | 200; JWT returned and saved                            |
-| PM_04   | POST   | /auth/login                     | Valid email, wrong password                                      | 401 or documented client error; no JWT                 |
-| PM_05   | GET    | /charities                      | Retrieve charity list                                            | 200; valid charity list; save charity ID               |
-| PM_06   | POST   | /donations/one-time             | Valid JWT, charity ID, amount 50                                 | Documented 2xx; simulated donation accepted            |
-| PM_07   | POST   | /donations/one-time             | Valid JWT, charity ID, amount -10                                | Documented 4xx; invalid amount rejected                |
-| PM_08   | POST   | /donations/recurring            | Valid JWT, charity ID, amount 25, supported interval if required | Documented 2xx; recurring request accepted             |
-| PM_09   | POST   | /donations/one-time             | Valid donation payload without JWT                               | 401 or 403 as specified; unauthorized request rejected |
-| PM_10   | GET    | /donations/transparency         | Retrieve transparency data; authenticate if required             | 200; valid transparency response                       |
+A total of 40 test cases are planned, consisting of
+30 manual functional test cases and 10 Postman API
+automation test cases.
 
-### Automation Implementation Plan
+Manual testing will cover seven application modules using
+Equivalence Partitioning, Boundary Value Analysis,
+Decision Table Testing and State Transition Testing.
 
-- Create a Postman collection with the ten requests in the above order.
-- Configure base URL, test credentials, token and charity ID as variables.
-- Implement JavaScript assertions for exact confirmed status codes and relevant response fields.
-- Ensure PM_09 explicitly disables inherited authorization.
-- Execute using Collection Runner and capture results and screenshots.
-- Export the collection without secrets or live tokens.
+Postman API testing will evaluate backend functionality,
+authentication, response data, input validation and
+donation processing using JavaScript assertions.
 
-Implementation and actual API results will be maintained in `05_Test_Automation/Postman_Tests.md` and `05_Test_Automation/GivingTree_API_Tests.postman_collection.json`.
+The testing process will include test case design,
+execution, defect identification, screenshot evidence
+collection and final test summary preparation.
 
-## 16. Test Case Summary
+The objective is to demonstrate the practical application
+of software testing concepts through a documented and
+reproducible testing portfolio.
 
-| Module                 |  EP | BVA | DTT | STT | Manual Total |
-|------------------------|----:|----:|----:|----:|-------------:|
-| Registration           |   3 |   2 |   1 |   0 |            6 |
-| Login and Logout       |   1 |   0 |   3 |   1 |            5 |
-| Charity Browsing       |   3 |   0 |   0 |   1 |            4 |
-| One-Time Donation      |   3 |   2 |   1 |   0 |            6 |
-| Recurring Donation     |   2 |   1 |   0 |   1 |            4 |
-| Dashboard and Receipts |   2 |   0 |   0 |   1 |            3 |
-| Transparency           |   2 |   0 |   0 |   0 |            2 |
-| Total                  |  16 |   5 |   5 |   4 |           30 |
+**Total Planned Test Cases:** 40
 
-| Testing Category          | Designed | Execution Status |
-|---------------------------|---------:|------------------|
-| Manual functional testing |       30 | Pending          |
-| Postman API testing       |       10 | Pending          |
-| Total                     |       40 | Pending          |
+**Manual Test Cases:** 30
 
-Technique counts refer to primary classifications of manual cases only.
+**Postman API Test Cases:** 10
 
-## 17. Conclusion
+**Planned Completion Date:** 25/11/2026
 
-This document defines 40 planned test cases: 30 manual cases across seven functional modules and 10 Postman API cases. The manual cases use EP, BVA, DTT and STT. Actual manual results will be recorded in `03_Test_Execution/Test_Execution.md`, API results in `05_Test_Automation/`, defects in `04_Defect_Reports/`, and evidence in `07_Screenshots/`. Combined results will be reported in `06_Test_Reports/Test_Summary.md`. No execution results or defects are claimed at the design stage.
+---
+
+**Prepared By**
+
+Dikshith S — 1MS24IS406
+
+Akshay Kumar — 1MS24IS403
+
+Department of Information Science and Engineering
+
+M. S. Ramaiah Institute of Technology
+
+**Subject:** Software Testing
